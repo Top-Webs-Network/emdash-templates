@@ -1,32 +1,57 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "my-emdash-site",
-	"main": "./src/worker.ts",
-	"compatibility_date": "2026-02-24",
-	"compatibility_flags": ["nodejs_compat"],
-	"d1_databases": [
-		{
-			"binding": "DB",
-			"database_name": "my-emdash-site",
-		},
-	],
-	"r2_buckets": [
-		{
-			"binding": "MEDIA",
-			"bucket_name": "my-emdash-media",
-		},
-	],
-	// Co-editing rooms, one Durable Object per entry being edited
-	"durable_objects": {
-		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
-	},
-	"exports": {
-		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
-	},
-	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
-	// "worker_loaders": [{ "binding": "LOADER" }],
-	// General maintenance cron trigger
-	"triggers": {
-		"crons": ["* * * * *"],
-	},
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lbe-emdash-demo-starter-9aa4e0",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-02-24",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lbe-d1-emdash-demo-starter-9aa4e0",
+      "database_id": "7cd08a83-5f7f-4b21-a9c4-a47877d5c4f7"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "lbe-r2-emdash-demo-starter-9aa4e0"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "EMDASH_ROOMS",
+        "class_name": "EmDashRoom"
+      }
+    ]
+  },
+  "exports": {
+    "EmDashRoom": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  },
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "edc95ce40d3f4dd890e227ed0dc4aba9"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": [
+        "login@localbusinessedge.com"
+      ]
+    }
+  ]
 }

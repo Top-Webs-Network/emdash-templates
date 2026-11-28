@@ -1,0 +1,31 @@
+name: Sync official EmDash demos
+on:
+  schedule:
+    - cron: '25 10 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lbe-official-demos-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'Top-Webs-Network/emdash-templates' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Restore official templates and reapply demo bindings
+        run: |
+          git fetch --depth=1 https://github.com/emdash-cms/templates.git main
+          git restore --source=FETCH_HEAD --worktree -- starter-cloudflare blog-cloudflare marketing-cloudflare portfolio-cloudflare
+          node .lbe/configure-demos.mjs
+          git add -A -- starter-cloudflare blog-cloudflare marketing-cloudflare portfolio-cloudflare
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sync official EmDash demos from upstream $(git rev-parse --short FETCH_HEAD)"
+          git push origin main
