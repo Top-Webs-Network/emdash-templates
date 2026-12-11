@@ -10,8 +10,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy",
-    "typecheck": "astro check"
+    "deploy": "astro build && cf deploy --prebuilt --no-provision",
+    "typecheck": "astro check",
+    "generate-types": "cf workers types"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",
@@ -24,7 +25,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@cloudflare/vite-plugin": "2.0.3",
     "@cloudflare/workers-types": "^5.20260820.1",
+    "cf": "1.1.0",
     "lightningcss": "^1.33.0",
     "wrangler": "4.173.1"
   },
