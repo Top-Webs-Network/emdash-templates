@@ -18,7 +18,7 @@
     "@astrojs/cloudflare": "15.0.1",
     "@astrojs/react": "7.1.11",
     "@emdash-cms/cloudflare": "^1.7.0",
-    "astro": "7.5.4",
+    "astro": "7.5.5",
     "emdash": "^1.7.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
